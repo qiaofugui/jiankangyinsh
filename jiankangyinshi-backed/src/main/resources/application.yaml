@@ -1,0 +1,34 @@
+server:
+  port: 5500
+
+spring:
+  application:
+    name: jiankangyinshi-backed
+  datasource:
+    url: jdbc:mysql://localhost:3306/jiankangyinshi
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  ai:
+    openai:
+      chat:
+        options:
+          tool-calling:
+            enabled: true
+        completions-path: /v1/chat/completions
+        model: deepseek-ai/DeepSeek-V3.2
+      api-key:
+      base-url: https://api.siliconflow.cn
+
+mybatis-plus:
+  configuration:
+    # 如果项目无日志框架，可以考虑指定为 org.apache.ibatis.logging.stdout.StdOutImpl (请勿在实际生产中使用).
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+jwt:
+  secret: amlhbmthbmd5aW5zaGktaGVhbHRoeS1kaWV0LXNlY3JldC1rZXktMjAyNi1wcm9kLXNlY3VyZQ==
+  # 过期时间 毫秒
+  expiration: 86400000
+
+file:
+  upload-path: ./uploads/
